@@ -7,6 +7,15 @@
 <meta name="description" content="An interactive diplomatic crisis simulation in ten rounds, in English and Georgian.">
 <meta name="author" content="Giorgi Koberidze">
 <meta name="theme-color" content="#162B49">
+<!-- The card that LinkedIn and Facebook show for the link. preview.png lies next to index.html. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://giorgikoberidze-ghub.github.io/the-red-line/">
+<meta property="og:title" content="The Red Line: The Valen Strait Crisis">
+<meta property="og:description" content="You are the chief negotiator. Ten rounds, five days, one envoy across the table. In English and Georgian.">
+<meta property="og:image" content="https://giorgikoberidze-ghub.github.io/the-red-line/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23DDEDF3'/%3E%3Cpath d='M0 0H32V9Q16 17 0 8Z' fill='%23EDC6B6'/%3E%3Cpath d='M0 32H32V24Q16 15 0 25Z' fill='%23BBD3EC'/%3E%3Cpath d='M0 16H32' stroke='%23C83E2B' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,10 +25,10 @@
    DESIGN TOKENS
    ===================================================================== */
 :root {
-  --canvas: #F4F1EA; --card: #FFFFFF; --rule: #D6CFC2; --rule-soft: #E8E2D6;
+  --canvas: #E9F0F4; --card: #FFFFFF; --rule: #C6D2DA; --rule-soft: #DAE3E9;
   --navy: #162B49; --steel: #2B6CB0; --vermilion: #C83E2B; --emerald: #236B4E; --brass: #B7791F;
   --brass-text: #8A5710; --ink: #1C242B; --ink-2: #4A545D;
-  --lift: 0 1px 2px rgba(60, 48, 28, 0.08), 0 6px 16px rgba(60, 48, 28, 0.07);
+  --lift: 0 1px 2px rgba(22, 43, 73, 0.08), 0 6px 16px rgba(22, 43, 73, 0.07);
   --serif: Georgia, "Playfair Display", "Noto Serif Georgian", "Noto Serif Georgian Offline", Sylfaen, serif;
   --sans: Inter, "Noto Sans Georgian", "Noto Sans Georgian Offline", Sylfaen, system-ui, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Noto Sans Georgian", "Noto Sans Georgian Offline", monospace;
@@ -162,14 +171,14 @@ button:disabled { cursor: not-allowed; }
 .pick-text { font-size: 0.92rem; line-height: 1.45; text-wrap: balance; }
 .pick-if { font-weight: 600; font-size: 0.85rem; margin-top: auto; padding-top: 0.3rem; }
 .pick-conds { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; }
-.pick-conds span { font-size: 0.82rem; background: #F1ECE0; border: 1px solid var(--rule); border-radius: 3px; padding: 0.12rem 0.5rem; }
+.pick-conds span { font-size: 0.82rem; background: #EAF0F4; border: 1px solid var(--rule); border-radius: 3px; padding: 0.12rem 0.5rem; }
 .pick-final { font-size: 0.84rem; line-height: 1.4; color: var(--brass-text); text-wrap: balance; }
 .pick-chosen { color: var(--emerald); font-weight: 700; font-size: 0.9rem; }
 
 /* =====================================================================
    HUD
    ===================================================================== */
-.hud { position: sticky; top: calc(var(--top) + 2px); z-index: 15; background: var(--card); border-bottom: 1px solid var(--rule); box-shadow: 0 3px 10px rgba(60, 48, 28, 0.07); }
+.hud { position: sticky; top: calc(var(--top) + 2px); z-index: 15; background: var(--card); border-bottom: 1px solid var(--rule); box-shadow: 0 3px 10px rgba(22, 43, 73, 0.07); }
 .hud-in { max-width: 1440px; margin: 0 auto; padding: 0.35rem 1.25rem 0.3rem; display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1.8rem; align-items: center; }
 .hud-clock { display: grid; grid-template-columns: auto auto; column-gap: 0.7rem; align-items: baseline; }
 .hud-time { font: 700 1.25rem/1.15 var(--mono); color: var(--navy); white-space: nowrap; }
@@ -180,14 +189,14 @@ button:disabled { cursor: not-allowed; }
 .hud-meters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.3rem; }
 .meter-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; font-size: 0.86rem; font-weight: 600; line-height: 1.3; }
 .meter-val { font: 700 0.98rem/1.4 var(--mono); }
-.bar { height: 8px; background: #ECE6DA; border-radius: 2px; overflow: hidden; margin-top: 0.2rem; }
+.bar { height: 8px; background: #DDE6EC; border-radius: 2px; overflow: hidden; margin-top: 0.2rem; }
 .bar i { display: block; height: 100%; background: var(--meter); transition: width 1s cubic-bezier(0.3, 0, 0.2, 1); }
 .meter.is-alarm .meter-val { color: #A92F1E; }
 .hud-pins { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.9rem; border-top: 1px solid var(--rule-soft); padding-top: 0.28rem; font-size: 0.82rem; }
 .pin { display: inline-flex; gap: 0.45rem; align-items: baseline; }
 .pin span { color: var(--ink-2); } .pin b { color: var(--navy); }
 .hud-conds { display: flex; flex-wrap: wrap; gap: 0.3rem; font-size: 0.78rem; line-height: 1.45; }
-.hud-conds li { border: 1px solid var(--rule); border-radius: 3px; padding: 0 0.45rem; background: #FAF7F0; display: inline-flex; gap: 0.35rem; }
+.hud-conds li { border: 1px solid var(--rule); border-radius: 3px; padding: 0 0.45rem; background: #F4F8FA; display: inline-flex; gap: 0.35rem; }
 .hud-conds li.ok { background: #E6F1EB; border-color: #9CC3B0; color: #17513A; font-weight: 600; }
 .hud-conds li.final { background: none; border-color: transparent; color: var(--brass-text); }
 
@@ -271,14 +280,14 @@ button:disabled { cursor: not-allowed; }
 .card[data-kind="force"] { --kind: var(--vermilion); } .card[data-kind="talks"] { --kind: var(--steel); }
 .card[data-kind="law"] { --kind: var(--emerald); } .card[data-kind="economic"] { --kind: var(--brass); }
 .card[data-kind="narrative"] { --kind: #6B4E9B; } .card[data-kind="concession"] { --kind: #6D7780; }
-.card:hover:not(:disabled) { transform: translateY(-3px); border-color: var(--kind); box-shadow: 0 4px 8px rgba(60, 48, 28, 0.1), 0 12px 26px rgba(60, 48, 28, 0.13); }
+.card:hover:not(:disabled) { transform: translateY(-3px); border-color: var(--kind); box-shadow: 0 4px 8px rgba(22, 43, 73, 0.1), 0 12px 26px rgba(22, 43, 73, 0.13); }
 .card-kind { font-size: 0.8rem; font-weight: 600; line-height: 1.3; color: color-mix(in srgb, var(--kind) 82%, #000); }
 .card-title { font: 700 1.05rem/1.25 var(--serif); color: var(--navy); margin: 0.1rem 0 0.2rem; text-wrap: balance; }
 .card-text { font-size: 0.88rem; line-height: 1.42; text-wrap: pretty; }
 .card-note { margin-top: auto; padding-top: 0.3rem; font-size: 0.79rem; font-weight: 600; line-height: 1.35; text-wrap: balance; }
 .card-note.plus { color: var(--emerald); } .card-note.minus { color: #A92F1E; } .card-note.star { color: var(--brass-text); } .card-note.lock { color: var(--ink-2); }
 .card.special { background: #FFFBF1; border-color: #E0C48F; border-top-color: var(--kind); }
-.card:disabled { background: #F8F5EE; box-shadow: none; border-style: dashed; }
+.card:disabled { background: #F3F6F8; box-shadow: none; border-style: dashed; }
 .card:disabled .card-title, .card:disabled .card-text { opacity: 0.6; }
 
 /* =====================================================================
@@ -302,7 +311,7 @@ button:disabled { cursor: not-allowed; }
 .shift-why { font-size: 0.83rem; color: var(--ink-2); margin-top: 0.15rem; min-height: 1.2em; line-height: 1.4; }
 .record { text-align: center; font-size: 0.92rem; font-weight: 600; color: var(--brass-text); margin-top: 0.8rem; }
 .record.past { color: var(--steel); }
-.note { background: #FAF7F0; border: 1px solid var(--rule-soft); border-radius: 3px; padding: 0.75rem 1.1rem 0.9rem; margin-top: 1rem; }
+.note { background: #F4F8FA; border: 1px solid var(--rule-soft); border-radius: 3px; padding: 0.75rem 1.1rem 0.9rem; margin-top: 1rem; }
 .note h3 { margin-top: 0; }
 .note p { margin-top: 0.4rem; font-size: 0.97rem; line-height: 1.5; }
 .note b { color: var(--navy); }
@@ -335,6 +344,7 @@ button:disabled { cursor: not-allowed; }
 .turns b { color: var(--navy); } .turns p { font-size: 0.94rem; line-height: 1.5; } .turns .turn-num { font-weight: 600; color: var(--ink-2); }
 :lang(ka) .turns li { grid-template-columns: 6.8rem 1fr; }
 #end-actions { text-align: center; margin-top: 1.5rem; }
+.credits { margin-top: 1.1rem; font-size: 0.88rem; color: var(--ink-2); text-wrap: balance; }
 
 /* =====================================================================
    GEORGIAN SIZES
@@ -423,6 +433,8 @@ button:disabled { cursor: not-allowed; }
   .end-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 720px) {
+  :root { --foot: 44px; }
+  .footer { line-height: 1.3; text-wrap: balance; }
   .topbar { gap: 0.55rem; padding: 4px 0.55rem; background-size: auto; }
   .brand, .audio, .lang { box-shadow: 0 0 0 1px var(--navy), 0 0 0 2px #fff; }
   .brand { font-size: 0.86rem; padding: 0 0.5rem; min-width: 0; line-height: 1.15; }
@@ -1990,7 +2002,8 @@ const UI_TEXT = {
   title:       { en: "The Red Line", ka: "წითელი ხაზი" },
   subtitle:    { en: "The Valen Strait Crisis", ka: "ვალენის სრუტის კრიზისი" },
   author:      { en: "Created by Giorgi Koberidze", ka: "ავტორი: გიორგი კობერიძე" },
-  footer:      { en: "© 2026 Giorgi Koberidze. All Rights Reserved.", ka: "© 2026 გიორგი კობერიძე. ყველა უფლება დაცულია." },
+  footer:      { en: "© 2026 Giorgi Koberidze. Free to use and adapt for teaching, with credit.", ka: "© 2026 გიორგი კობერიძე. სასწავლო მიზნით გამოყენება და გადაკეთება თავისუფალია, ავტორის მითითებით." },
+  credits:     { en: "Concept, scenario and game design: Giorgi Koberidze. Made with the help of AI tools.", ka: "იდეა, სცენარი და თამაშის დიზაინი: გიორგი კობერიძე. შექმნილია ხელოვნური ინტელექტის ინსტრუმენტების დახმარებით." },
   intro:       { en: "A larger neighbor has closed the water that your country lives on. You are the chief negotiator of the Republic of Aurelia. You have ten rounds, five days, and one envoy across the table.",
                  ka: "დიდმა მეზობელმა ის სრუტე ჩაკეტა, რომელზეც თქვენი ქვეყნის ვაჭრობა დგას. თქვენ აურელიის რესპუბლიკის მთავარი მომლაპარაკებელი ხართ. გაქვთ ათი რაუნდი, ხუთი დღე და ერთი ელჩი მაგიდის მეორე მხარეს." },
   enter:       { en: "Enter Negotiation Room", ka: "მოლაპარაკების ოთახში შესვლა" },
@@ -3020,7 +3033,7 @@ const UI = {
     <g mask="url(#inkMask)">
       <path d="M3 25.500C40 21 92 19.600 150 20.400S262 22.800 330 20.600S470 17.900 540 20.300C566 21.200 584 22.600 597 24.300C582 25.300 566 26.400 541 27C478 28.600 420 27 352 28.300S222 30.900 152 28.900S44 27.600 3 25.500Z" fill="#C83E2B"/>
       <path d="M118 27.200C160 28.700 205 28.500 246 27.900M402 21.300C446 20.300 498 20.600 540 22.500M470 25.400C505 25.700 545 25.200 574 24.300" fill="none" stroke="#9E2A1A" stroke-width="1.300" stroke-linecap="round" opacity=".55"/>
-      <path d="M430 24.200C470 23.400 500 23.800 528 24.400M548 23.400L579 24.100" fill="none" stroke="#F4F1EA" stroke-width=".9" stroke-linecap="round" opacity=".7"/>
+      <path d="M430 24.200C470 23.400 500 23.800 528 24.400M548 23.400L579 24.100" fill="none" stroke="#E9F0F4" stroke-width=".9" stroke-linecap="round" opacity=".7"/>
     </g>
   </svg>`,
 
@@ -3340,7 +3353,7 @@ const UI = {
       <h3>${tt("conditions")}</h3><ul class="end-conds">${conds}</ul>`;
     this.fillMeters($("end-numbers"), s);
     $("end-turns").innerHTML = `<h2>${tt("turning")}</h2><ol class="turns">${turns}</ol>`;
-    $("end-actions").innerHTML = `<button class="btn primary big" data-action="restart">${tt("restart")}</button>`;
+    $("end-actions").innerHTML = `<button class="btn primary big" data-action="restart">${tt("restart")}</button><p class="credits">${tt("credits")}</p>`;
   }
 };
 
